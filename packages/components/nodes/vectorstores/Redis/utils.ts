@@ -6,7 +6,8 @@ import { isNil } from 'lodash'
  * so they must be escaped to be treated as literals.
  */
 export const escapeSpecialChars = (str: string) => {
-    return str.replaceAll('-', '\\-')
+    return str
+        .replaceAll('-', '\\-')
         .replaceAll(',', '\\,')
         .replaceAll('.', '\\.')
         .replaceAll('<', '\\<')
@@ -32,6 +33,7 @@ export const escapeSpecialChars = (str: string) => {
         .replaceAll('+', '\\+')
         .replaceAll('=', '\\=')
         .replaceAll('~', '\\~')
+        .replaceAll('|', '\\|')
 }
 
 export const escapeAllStrings = (obj: object) => {
@@ -52,5 +54,5 @@ export const escapeAllStrings = (obj: object) => {
 }
 
 export const unEscapeSpecialChars = (str: string) => {
-    return str.replace(/\\([-,.<>{}[\]"':;!@#$%^&*()\-+=~])/g, '$1')
+    return str.replace(/\\([-,.<>{}[\]"':;!@#$%^&*()+=~|])/g, '$1')
 }
