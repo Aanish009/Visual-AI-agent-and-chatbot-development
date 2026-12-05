@@ -103,7 +103,7 @@ class ForgeEmbedding_Embeddings implements INode {
             }
         }
 
-        if (stripNewLines) obj.stripNewLines = stripNewLines
+        if (stripNewLines !== undefined) obj.stripNewLines = stripNewLines
         if (batchSize) obj.batchSize = parseInt(batchSize, 10)
         if (timeout) obj.timeout = parseInt(timeout, 10)
         if (modelName) obj.modelName = modelName

@@ -70,4 +70,14 @@ describe('ForgeEmbedding', () => {
 
         expect(model.fields.configuration.baseURL).toBe('https://api.voxell.ai/v1')
     })
+
+    it('preserves explicit stripNewLines=false', async () => {
+        ;(getCredentialData as jest.Mock).mockResolvedValue({ openAIApiKey: 'forge-key' })
+        ;(getCredentialParam as jest.Mock).mockImplementation((key, credentialData) => credentialData[key])
+
+        const node = new ForgeEmbedding()
+        const model = await node.init({ credential: 'cred-1', inputs: { stripNewLines: false } }, '', {})
+
+        expect(model.fields.stripNewLines).toBe(false)
+    })
 })
